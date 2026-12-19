@@ -1,0 +1,85 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+.buscador {
+    width: 400px;
+    max-width: 100%;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+.buscador h1 {
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+#usuario-id {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+#buscar {
+    width: 100%;
+    padding: 10px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.tarjeta {
+    margin: 20px;
+    padding: 15px;
+    background-color: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    white-space: pre-line;
+}
+
+#buscar:hover {
+    background-color: #1d4ed8;
+}
+
+#buscar:active {
+    transform: scale(0.98);
+}
+
+#usuario-id:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
+
+}
+
+@media (max-width: 480px) {
+    .buscador {
+        width: 100%;
+        margin: 15px auto;
+    }
+}
+
+img {
+    max-width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.tarjeta {
+    width: 80%;
+    max-width: 500px;
+    padding: 2rem;
+    font-size: 1.2rem;
+    margin: auto;
+}
