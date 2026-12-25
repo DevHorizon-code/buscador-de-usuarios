@@ -5,6 +5,28 @@ const usuario = document.getElementById("usuario-id");
 const boton = document.getElementById("buscar");
 const resultado = document.getElementById("resultado");
 
+// Comprueba que el ID sea un entero entre 1 y 10
+function validarId(id) {
+    return Number.isInteger(id) && id >= 1 && id <= 10;
+}
+
+function mostrarCargando() {
+    resultado.textContent = "Buscando usuario..."
+}
+
+function mostrarError(mensaje) {
+    resultado.textContent = mensaje
+}
+
+function manejarError(error) {
+        if (error.name === "TypeError") {
+            mostrarError("Problema de conexión. Revisa tu internet.")
+        }else{
+            mostrarError(error.message)
+        }
+
+}
+
 boton.addEventListener("click", async function() {
     const id = Number(usuario.value);
 
@@ -13,21 +35,22 @@ boton.addEventListener("click", async function() {
         return;
     }
 
-    if (id < 1 || id > 10 || !Number.isInteger(id)) {
+    if (!validarId(id)) {
         resultado.textContent = "Escribe un ID entre 1 y 10";
         return;
     }
 
     try {
         boton.disabled = true;
-        resultado.textContent = "Buscando usuario...";
+        resultado.innerHTML = "";
+        mostrarCargando()
 
         const datos = await obtenerUsuario(id);
 
         mostrarUsuario(datos, resultado);
 
     } catch (error) {
-        resultado.textContent = error.message;
+        manejarError(error);
 
     } finally {
         boton.disabled = false;
